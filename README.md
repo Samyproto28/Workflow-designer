@@ -189,6 +189,6 @@ After handoff, open a fresh chat and paste the first prompt from the handoff. Th
 | `references/tiers.md` | Tier and modifier rules with worked examples |
 | `references/control-plane.md` | Control hierarchy, risk rows, and the foundation phase minimum |
 | `references/skill-routing.md` | Optional guides outside the two libraries, and the designer's combination rules |
-| `references/prompt-recipes.md` | Prompt shapes for planning, build, verification, review, close, and optional guides |
+| `references/prompt-recipes.md` | Prompt shapes based on `poteto-help`'s prompting guide, with the prompt consistency check |
 | `references/workflow-template.md` | Required runbook sections, content rules, and the Update variant |
 | `references/validation.md` | Checklist the skill runs before handoff |
