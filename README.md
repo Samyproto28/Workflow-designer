@@ -15,9 +15,9 @@ A repo is not required. The skill accepts an existing codebase, an empty repo, a
 
 Each run follows five steps.
 
-1. **Read the ground.** The skill inspects git state, existing docs and plans, current CI and test setup, and the skills installed in your runtime. It reads the `ask-matt` and `poteto-help` meta skills fresh on every run, so skills added to either library are visible, and finds the right skills for the job.
+1. **Read the ground.** The skill inspects git state, existing docs and plans, current CI and test setup, and the skills installed in your runtime. It reads the `ask-matt` and `poteto-help` meta skills fresh on every run, so new, renamed, or removed library skills are visible, and finds the right skills for the job.
 2. **Ask one round of questions.** Every question comes with a recommended answer. Questions your repo or documents already answer are skipped. The round covers outcome and scope, starting point, size and time, risk and quality bar, and human-only setup such as accounts and secrets.
-3. **Propose the plan.** You get a compact proposal with the tier, modifiers, work map, control plan, selected skills, and output paths. An update also lists what stays, what changes, and what becomes historical. You approve or amend it before any file is written. If you ask it to proceed directly, it records assumptions instead.
+3. **Propose the plan.** You get a compact proposal with the tier, modifiers, work map, control plan, selected skills, and output paths. Library skill routes come from `ask-matt` and `poteto-help`. Optional guides from outside both libraries enter only when installed and in scope. An update also lists what stays, what changes, and what becomes historical. You approve or amend it before any file is written. If you ask it to proceed directly, it records assumptions instead.
 4. **Write the runbook.** The skill writes copy-paste prompts, real paths, real project commands, controls, gates, and evidence rules into the agreed file, in your language. With your approval it can also add a pointer to `AGENTS.md` or `CLAUDE.md` and a starter `.scratch/SPRINT.md`. It leaves every other file untouched and does not commit.
 5. **Validate and hand off.** It runs a validation checklist and fixes failed checks. Then it reports the tier, the control plan, the files written, assumptions, and the first prompt to paste into a fresh chat.
 
@@ -56,7 +56,7 @@ A Feature runbook fits in 1 to 2 pages. Program and Product runbooks add detail 
 
 - Authority, scope, success criteria, non-goals, and assumptions
 - Session protocol, including which chat plans and which chat builds
-- Roles, selected skills, and prerequisites
+- Roles, selected skills with install scope, and prerequisites
 - Non-negotiable rules and prohibitions
 - Artifacts and paths, setup, and current state
 - Work map of slices with dependencies, risk, driver, and controls
@@ -70,12 +70,12 @@ Quick tier returns a chat recipe with steps and a done check instead of a file.
 Install and set up both skill libraries before the first run. Workflow Designer routes the runbook through their skills and does not replace them.
 
 - A runtime that loads Agent Skills. Setup below covers OpenCode 2 and Claude Code.
-- The [pstack plugin](https://github.com/michael-denyer/pstack-claude), installed and configured. It provides the `poteto-help` router and skills such as `poteto-mode`, `interrogate`, `arena`, `architect`, `correct`, `no-prose`, and the verification-skill builders.
-- [Matt Pocock's skills](https://github.com/mattpocock/skills), installed and set up once per repo with `/setup-matt-pocock-skills`. They provide the `ask-matt` router and skills such as `to-spec`, `to-tickets`, `implement-spec`, `tdd`, `code-review`, `grill-with-docs`, `wayfinder`, and `retro`.
+- The [pstack plugin](https://github.com/michael-denyer/pstack-claude), installed and configured. It provides the `poteto-help` meta skill, which routes the pstack library, and skills such as `poteto-mode`, `interrogate`, `arena`, `architect`, `correct`, `no-prose`, and the verification-skill builders.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills), installed and set up once per repo with `/setup-matt-pocock-skills`. They provide the `ask-matt` meta skill, which routes that library, and skills such as `to-spec`, `to-tickets`, `implement-spec`, `tdd`, `code-review`, `grill-with-docs`, `wayfinder`, and `retro`.
 
-Workflow Designer checks the installed skill set during step 1 and only names skills and commands your runtime exposes. If a router is missing, it tells you what to install and works from the map that is present. In OpenCode, pstack registers its skills with a `pstack-` prefix, such as `pstack-poteto-mode`, so the skill resolves each name against your runtime.
+Workflow Designer discovers skills through your host's own skill catalog or documented skill directories, checks the installed set during step 1, and only names skills and commands your runtime can load. It reads `ask-matt` and `poteto-help` fresh on every run, so new, renamed, or removed library skills are picked up without updating this skill. If a meta skill is missing, it tells you what to install and routes with the map that is present. In OpenCode, pstack registers its skills with a `pstack-` prefix, such as `pstack-poteto-mode`, so the skill resolves each name against your runtime.
 
-Optional guides from outside both libraries, such as `constraint-driven-development`, `ci-cd-and-automation`, `frontend-ui-engineering`, `shipping-and-launch`, `observability-and-instrumentation`, `security-and-hardening`, `accessibility-engineering`, and `performance-optimization`, are used only when they are installed and the scope needs them. Otherwise the requirement is covered by controls and tasks.
+Optional guides from outside both libraries, such as `constraint-driven-development`, `ci-cd-and-automation`, `frontend-ui-engineering`, `shipping-and-launch`, `observability-and-instrumentation`, `security-and-hardening`, `accessibility-engineering`, and `performance-optimization`, are used only when they are installed and the scope needs them. Their guidance is adapted to the repo's stack and real commands, while gates still come from the control plan. When a guide is missing, the requirement is covered by controls and tasks. A personal or custom skill is used only when you name it.
 
 ## Install
 
@@ -145,7 +145,7 @@ The skill sets `disable-model-invocation: true`, so your runtime loads it only w
 - In OpenCode, mention it in a prompt with `@workflow-designer`.
 - In Claude Code, run `/workflow-designer`.
 
-Both libraries must be installed and set up before the first run. Workflow Designer reads their routers to choose skills.
+Both libraries must be installed and set up before the first run. Workflow Designer reads both meta skills on every run to route the library skills.
 
 ## Usage
 
@@ -188,7 +188,7 @@ After handoff, open a fresh chat and paste the first prompt from the handoff. Th
 | `SKILL.md` | Main instructions: the two modes and the five steps |
 | `references/tiers.md` | Tier and modifier rules with worked examples |
 | `references/control-plane.md` | Control hierarchy, risk rows, and the foundation phase minimum |
-| `references/skill-routing.md` | Optional guides outside the two libraries, and the combination rules for assembling the runbook |
-| `references/prompt-recipes.md` | Prompt shapes for planning, build, verification, review, and close |
+| `references/skill-routing.md` | Optional guides outside the two libraries, and the designer's combination rules |
+| `references/prompt-recipes.md` | Prompt shapes for planning, build, verification, review, close, and optional guides |
 | `references/workflow-template.md` | Required runbook sections, content rules, and the Update variant |
 | `references/validation.md` | Checklist the skill runs before handoff |
