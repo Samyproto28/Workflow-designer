@@ -20,7 +20,8 @@ Run every check against the written runbook before handoff. Fix failures; do not
 - [ ] Every skill/command named exists in this runtime; invocation syntax matches the maps/runtime; missing prerequisites are listed as setup actions.
 - [ ] Each skill used has its own SKILL.md read before its prompts/rules were written; prompts match its real inputs.
 - [ ] Selected skills are the minimal set; maps are not copied wholesale into the runbook.
-- [ ] Any quality-bar skill named is installed; otherwise the runbook expresses the bar through its control plan and gates.
+- [ ] Any optional guide or quality-bar skill named (from `skill-routing.md`) is installed and in scope; otherwise the requirement is expressed through the control plan and gates.
+- [ ] Guidance from optional guides is adapted to the repo's stack and real commands; gates come from `control-plane.md`, not from a copied full pipeline.
 
 ## Control plane
 

@@ -131,6 +131,28 @@ Antes de cambiar {prompt/skill/regla}: guardá 3–5 casos representativos con s
 /correct {error or correction that repeated}. Encontralo en el repo, proponé el control más fuerte que lo haga imposible o improbable (tipo, lint, test, CI, runtime assertion o eval), y si ninguno aplica, una regla corta en CONSTRAINTS.md con 3–5 casos de evaluación. Mostrame el cambio de entorno concreto.
 ```
 
+## Optional guides (only when installed)
+
+Add the guide to the normal prompt; the guide shapes the work, while `control-plane.md` still selects the gates.
+
+### CI/CD baseline with `ci-cd-and-automation`
+
+```text
+Usá ci-cd-and-automation como guía para el CI/CD de este repo: {stack and real commands}. Escribí {CI config path} con los gates que pide {runbook path} ({typecheck, lint, tests, build, secret scan}); adaptá sus ejemplos al stack real y no agregues gates que el riesgo no pide. Mostrame el resultado local y el check en el PR.
+```
+
+### UI slice with `frontend-ui-engineering`
+
+```text
+Usá frontend-ui-engineering como guía para la UI de {slice}: {component, state and responsive needs}. Seguí el stack y los comandos reales del repo ({commands}); cubrí accesibilidad con {check} y verificá con {verify}. No cambies alcance fuera de la spec.
+```
+
+### Launch checklist with `shipping-and-launch`
+
+```text
+Usá shipping-and-launch como guía para preparar {launch or rollout} de {product}: {flags, canary/allowlist, rollback, monitoring}. Armá el checklist en {path} usando los gates y comandos reales de {runbook path}; si un gate no aplica, decilo en una línea.
+```
+
 ## Adversarial review
 
 ```text

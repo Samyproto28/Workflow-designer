@@ -54,7 +54,7 @@ Designer notes (not part of the runbook): read `references/control-plane.md` to 
 ### 4. Roles, skills, prerequisites
 
 - **User:** owner, decision-maker, tester-as-user, gate. **Agents:** design, build, test, review, evidence. Team only if applicable.
-- Selected skills table: exact name/command, purpose, where it is used. Include only verified installed skills. Note that `ask-matt` and `poteto-help` remain available for choosing skills when in doubt. Add quality-bar skills such as `constraint-driven-development`, `observability-and-instrumentation`, `security-and-hardening`, `accessibility-engineering` or `performance-optimization` only when their dimension is in scope and the skill is installed; others belong in `CONSTRAINTS.md` or a control instead of a label.
+- Selected skills table: exact name/command, purpose, where it is used, and whether it is installed globally (user-level) or project-local so another machine or host knows the prerequisite. Include only verified installed skills. Note that `ask-matt` and `poteto-help` remain available for choosing skills when in doubt. Add a quality-bar or domain guide from `skill-routing.md` only when its dimension is in scope and the skill is installed; otherwise express the requirement through `CONSTRAINTS.md` or a control instead of a label.
 - Tracker layout and config files (`docs/agents/...`), setup prerequisites (CLI auth, runtime tools), existing verification skill if present.
 - Missing skill or prerequisite: state it here as a setup action, not silently.
 
@@ -97,6 +97,7 @@ Table of artifact, path, produced by, when. Use the repo's real conventions. Inc
 - Greenfield Step 0 commands (in the agreed project folder when none exists yet): `git init`, `.gitignore` (env files, dependencies, build, secrets), initial commit, tracker setup. The runbook lives at the agreed path (next to the PRD or in that folder).
 - If the stack is still undecided, name the step that chooses it; derive the real commands from the created repo once it exists, before fixing command-bearing controls.
 - `/setup-matt-pocock-skills` prompt if repo setup is missing.
+- If `ci-cd-and-automation` is installed, use it as the guide for the CI/deploy baseline prompt; adapt its examples to the repo's stack and take the required checks from `control-plane.md`.
 - `/wizard` prompt with exact accounts/secrets to set up, where values go, and "never show secrets in chat".
 - Verification skill creation prompt once the first deployable flow exists.
 - "Before the first slice" checklist.
@@ -127,7 +128,7 @@ Repeat a block for every slice (Feature may have one block covering its full cyc
 - **Control plan:** controls selected for this slice's risk (types/static checks/seam tests/golden/property/fuzz/model-based/contract/differential/targeted mutation/evals/formal/runtime invariants/flags) with file/config, command, gate evidence, and what stays with agent judgment; one line for any risky dimension with no control.
 - Tag/range setup if interrogation uses a diff: exact `git tag` time and command.
 - **Planning chat:** exact copy-paste prompts for `/to-spec`, optional `/architect`, `/to-tickets`; artifact paths; control plan and guardrail/test requirements included.
-- **Build:** exact prompt for `/implement-spec` or every per-ticket `/poteto-mode` prompt; spec, architecture, ticket, glossary/ADR paths included; report commands and results for the planned controls and flag state. For `/implement-spec`, explicitly note the architecture path is in the prompt.
+- **Build:** exact prompt for `/implement-spec` or every per-ticket `/poteto-mode` prompt; spec, architecture, ticket, glossary/ADR paths included; report commands and results for the planned controls and flag state. For `/implement-spec`, explicitly note the architecture path is in the prompt. For a UI slice, name `frontend-ui-engineering` (when installed) as the implementation guide.
 - **Review/interrogate:** exact prompt with explicit range, intent, out-of-scope, attack surfaces. State when it runs (before merge/flag). If high-risk, ask what control should have caught each proven finding.
 - **Verify:** exact `/maintain-verification-skill` and `verify` request or instruction; journeys; evidence path; inspect control evidence and update formal verification when covered code changed.
 - **Flags/rollback:** flag name, default off, activation, kill switch, usage/spend caps tested with a fake provider, rollback.
@@ -154,6 +155,7 @@ State the control hierarchy and promotion rule once in the runbook in the projec
 - Gates are evidence-based. In deadline mode add target dates and buffer; a date never overrides a red gate.
 - Progress update convention (`.scratch/SPRINT.md` or tracker), commit, `/clear`.
 - Whole-effort completion checklist includes the baseline controls and the hardening/rollout items in scope (expanded evals, mutation, formal maintenance, restore/rotation, canary/kill switch); evidence is sanitized (no secrets, real client data, raw prompts/code/diffs).
+- If `shipping-and-launch` is installed and launch is in scope, use it to build the pre-launch checklist; pair it with the flags/rollback gates from `control-plane.md`.
 
 ### 13. Routine, git, tracking
 

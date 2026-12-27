@@ -1,6 +1,6 @@
 ---
 name: workflow-designer
-description: "Design a detailed, risk-sized agent development workflow and runbook from a repo, a PRD, or an idea, using the Matt Pocock and pstack skill libraries."
+description: "Design a detailed, risk-sized agent development workflow and runbook from a repo, a PRD, or an idea, using Matt Pocock's and pstack's skill libraries plus installed optional guides."
 disable-model-invocation: true
 ---
 
@@ -29,7 +29,7 @@ Inspect the workspace and inputs first; ask only what files and commands cannot 
 - Git state: `git status`, branch, `git log --oneline -10`; note if git is not initialized or no repo/project folder exists yet.
 - Existing context and plans: `AGENTS.md` / `CLAUDE.md`, `README*`, `docs/`, `docs/agents/issue-tracker.md`, `GLOSSARY.md`, `docs/adr/`, `.scratch/`, any `WORKFLOW*.md`, PRD/specs, `.claude/skills/verify/`, `verification/`.
 - Existing control baseline: CI workflow/config, lint/typecheck/import-boundary/dead-code setup, test and eval runners, `CONSTRAINTS.md`, flag/kill-switch and observability config, scripts. Record what the project already enforces and what is missing.
-- Runtime skills: list installed skills from the runtime's skill catalog and skill directories (`.agents/skills/`, global config, pstack package/plugin). Check whether the skills you are likely to name are present.
+- Runtime skills: use the host's own skill catalog or loader first (whatever lists the skills actually available in this session). If the host exposes no catalog, inspect the host's documented project and user skill directories, plus the pstack package/plugin or wherever ask-matt and pstack are installed in this environment. Do not assume another host's paths. Check whether the skills you are likely to name are present, including optional guides named in `references/skill-routing.md`.
 
 If a workflow file already exists, read it end to end and record: version and changelog, completed slices/gates, evidence it cites, open blockers, the controls it names, and drift against the repo (`git log`, `.scratch/SPRINT.md`, artifacts, verification evidence).
 
@@ -59,7 +59,7 @@ Complete when every answer that changes tier, driver, controls, gate, or file la
 ## 3. Propose tier, slices, skills, and controls
 
 - Read `references/tiers.md`. Pick the tier (**Quick**, **Feature**, **Program**, **Product**) and modifiers; state the reason in 1–3 sentences. Add modifiers from the input: **Greenfield** when there is no repo yet; **Existing specs** when an attached or named PRD/spec exists; **Foggy** when there is only an idea and no document.
-- Read `references/control-plane.md` and size the **control plan** to tier and risk: baseline controls the project has or needs, risk-specific controls, and the few rules left to agent judgment. If baseline controls are missing (or no repo exists yet), propose a **foundation/guardrails phase** before feature slices; its minimum is in `control-plane.md`. Read `references/skill-routing.md` and select the minimal skill set across ask-matt and poteto-help; verify every command against the installed skills.
+- Read `references/control-plane.md` and size the **control plan** to tier and risk: baseline controls the project has or needs, risk-specific controls, and the few rules left to agent judgment. If baseline controls are missing (or no repo exists yet), propose a **foundation/guardrails phase** before feature slices; its minimum is in `control-plane.md`. Read `references/skill-routing.md` and select the minimal skill set from ask-matt, poteto-help, and the optional guides it routes when they are installed; verify every skill and command against the installed runtime.
 - Sketch the work map: phases/slices with slug, outcome, dependencies, risk, driver, gate, and controls; they are proposed units for `/to-spec` to refine, not invented scope. With no repo yet, start with Step 0 bootstrap (project folder, `git init`, `.gitignore`, tracker/setup) and the stack choice if undecided, before any command-bearing control. With only an idea, make discovery (`/wayfinder` or `/grill-me`) the first work item and mark slices provisional.
 - Present one compact proposal: tier + why; scope sources and out-of-scope; work map; control plan (baseline + risk-specific controls + agent-judgment rules + foundation phase if needed); skill add-ons (verification, interrogation, formal, flags, wizard, constraints, evals); output path(s). Ask for approval. If the user already said to proceed directly, proceed and record assumptions instead.
 - In **Update** mode, the proposal also states what stays, what changes, what becomes historical, the new version/changelog, and which controls are added or strengthened; re-check the tier because expanded scope can move a workflow up a tier. If baseline controls are missing, propose a foundation/guardrails phase before the affected slices. Never mark unverified gates done.

@@ -1,6 +1,6 @@
 # Skill routing and combination rules
 
-Read the **ask-matt** and **poteto-help** maps before choosing. This file is the default when building a runbook; when a map and this file seem to disagree about a skill's behavior, the skill's own `SKILL.md` wins. Read the SKILL.md of every skill whose prompt or rule you write into the runbook.
+Read the **ask-matt** and **poteto-help** maps before choosing. Rows marked *when installed* are optional guides from outside those two libraries: name them only when they exist in the runtime and their dimension is in scope; when absent, express the requirement through `control-plane.md` and the runbook gates. This file is the default when building a runbook; when a map and this file seem to disagree about a skill's behavior, the skill's own `SKILL.md` wins. Read the SKILL.md of every skill whose prompt or rule you write into the runbook.
 
 ## Route by need
 
@@ -26,6 +26,7 @@ Read the **ask-matt** and **poteto-help** maps before choosing. This file is the
 | Build a whole spec | `/implement-spec` | Normal well-specified Feature/Program slices; runs tickets as a task graph on an integration branch, each implementer uses TDD, then `/code-review` over the branch |
 | Build a sensitive or risky slice ticket by ticket | `/poteto-mode` | High-risk slices (auth, money, write paths, migrations, untrusted input, external side effects), one fresh chat per ticket; pass spec, architecture, and ticket paths |
 | Build behavior test-first | `/tdd` | Every behavior change; essential in Quick tier |
+| Build or change user-facing UI | `frontend-ui-engineering` (when installed) | When the slice adds or changes a web UI; read its SKILL.md and adapt to the repo's framework; pair with accessibility checks and the project's verification skill; skip for backend or CLI-only work |
 | Review a branch/diff for standards and spec fit | `/code-review` | After implementation; `/implement` and `/implement-spec` already run it, so do not duplicate unless reviewing a new diff |
 | Adversarial diff review with proven findings | `/interrogate` | High-risk diffs, or every slice when the quality bar calls for it. Give an explicit diff range, intent, and attack surfaces. It reports findings only; it never fixes. Not a replacement for `/code-review` |
 | Prepare a PR description | `/pr` | When work goes up as a PR |
@@ -43,15 +44,17 @@ Read the **ask-matt** and **poteto-help** maps before choosing. This file is the
 | Need | Skills | When to include / avoid |
 |---|---|---|
 | Human-only setup: accounts, permissions, credentials, dashboards | `/wizard` | When the workflow depends on manual account/credential steps; the script opens URLs, captures values, writes `.env.local`/secrets, never prints secrets in chat |
+| Set up or change CI/CD and the quality-gate pipeline | `ci-cd-and-automation` (when installed) | In the foundation/guardrails phase or when a slice changes CI, deployment or pipeline speed; read its SKILL.md and adapt examples to the repo's stack and real commands; take the applicable gates from `control-plane.md` (its full pipeline is a catalogue, not a uniform checklist) |
+| Prepare launch, staged rollout or rollback | `shipping-and-launch` (when installed) | When a Product, launch or public rollout is in scope; pair with the flags/rollback rows of `control-plane.md` and the pre-production checklist; skip for slices with no release step |
 | Learn from a finished slice/session | `/retro` | At slice close and after a failure; changes environment/checks, not just code |
 | Keep architecture healthy | `/improve-codebase-architecture` | Periodically between slices or after a concrete pain point; outputs deepening candidates, not a rewrite |
 | Diagnose a hard bug | `/diagnosing-bugs` | Bug that resists a first look or an intermittent regression; it establishes a tight red repro first, then fixes with a regression test |
 | Handle raw incoming issues | `/triage` | Only for issues the user did not create; never re-triage tickets produced by `/to-tickets` |
 | Understand or explain the code | `/teach`, `/how`, `/why`, `/in-your-own-words` | When the human needs to understand a module, a choice, or check the agent's understanding; `/show-me-your-work` for a decision trail on long runs |
 | Define the project's quality bar as enforceable constraints | `constraint-driven-development` (when installed; writes `CONSTRAINTS.md` and encodes limits in CI) | When the project needs a written quality bar or non-automatable rules; keep `CONSTRAINTS.md` short and tool-first (see `control-plane.md`) |
-| Instrument runtime behavior safely | `observability-and-instrumentation` | When the slice adds logs/metrics/traces/alerts or an operational surface; combine with fail-closed boundaries and allowlisted fields |
-| Harden untrusted input and sensitive surfaces | `security-and-hardening` | When auth, sessions, secrets, untrusted input or external writes are in scope; make the checks concrete and testable |
-| Meet accessibility or performance requirements | `accessibility-engineering`, `performance-optimization` | Only when the scope or a real regression sets that bar; name the measurable check |
+| Instrument runtime behavior safely | `observability-and-instrumentation` (when installed) | When the slice adds logs/metrics/traces/alerts or an operational surface; combine with fail-closed boundaries and allowlisted fields |
+| Harden untrusted input and sensitive surfaces | `security-and-hardening` (when installed) | When auth, sessions, secrets, untrusted input or external writes are in scope; make the checks concrete and testable |
+| Meet accessibility or performance requirements | `accessibility-engineering`, `performance-optimization` (when installed) | Only when the scope or a real regression sets that bar; name the measurable check |
 | Close the loop on repeated errors or growing agent prose | `/correct`, `/no-prose` (pstack) | When an error or correction repeats, or agent-facing rules/prose accumulate; promote into type/lint/test/CI/runtime, or evaluate a short `CONSTRAINTS.md` rule with 3–5 cases and remove it if it does not improve results |
 
 ## Combination rules
@@ -67,7 +70,7 @@ Read the **ask-matt** and **poteto-help** maps before choosing. This file is the
 9. **Wayfinder is for fog, not routine planning.** A clear PRD or spec means go to `/to-spec`. Use `/wayfinder` only when the route itself needs decisions charted.
 10. **No ceremony for its own sake.** Quick has no spec/tickets; well-scoped work skips wayfinder; a single grill serves the whole effort unless a new decision genuinely opens. Size controls to tier and risk: the smallest set that catches the expensive failure modes, never a uniform checklist. Do not add market research, discovery, legal, or GTM work unless the scope requires it.
 11. **The human owns product decisions and gates.** Agents gather facts, design, build, and prove. A green compile is not proof; demand command output, stored values, flow evidence, or video.
-12. **Verify availability before naming a skill.** Use only commands installed in this runtime; if a map lists a skill not installed, record it as a prerequisite or offer a fallback. `constraint-driven-development` is a skill, not a slash command; use the invocation syntax the runtime exposes.
+12. **Verify availability before naming a skill.** Discover skills through the host's own catalog or documented skill paths; never assume another host's directories or syntax. Use only skills and commands the host can actually load in this session; if a map lists a skill not installed, record it as a prerequisite or offer a fallback. Optional guides in the tables above are skills, not slash commands; use the invocation syntax the runtime exposes.
 13. **Prompt shape.** State goal and intent, inputs with paths, scope boundaries, done check, and real constraints; let each skill run its own internal process. Prompts that trigger skills must use the exact invocation syntax the runtime exposes. When a step changes behavior or risk, require the guardrail/test and its evidence command.
 14. **Self-governing codebase.** Apply `control-plane.md` at the size tier and risk earn: prefer types, static checks, tests, formal methods, runtime guards, CI and evals to prose rules; every control names its path/config, actual command or check, gate and evidence; a repeated error becomes the strongest control that prevents it. Keep tests hermetic and fixtures synthetic or licensed OSS; new SaaS/subprocessors need an ADR and trust/privacy update.
 15. **Open source is a modifier, not a hosted service.** Every public repo gets the Open-source row in `control-plane.md`; hosted-service controls apply only when the project also runs a hosted service or stores user data.
