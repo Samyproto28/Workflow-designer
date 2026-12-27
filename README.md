@@ -15,7 +15,7 @@ A repo is not required. The skill accepts an existing codebase, an empty repo, a
 
 Each run follows five steps.
 
-1. **Read the ground.** The skill inspects git state, existing docs and plans, current CI and test setup, and the skills installed in your runtime. It reads the `ask-matt` and `poteto-help` routers to find the right skills for the job.
+1. **Read the ground.** The skill inspects git state, existing docs and plans, current CI and test setup, and the skills installed in your runtime. It reads the `ask-matt` and `poteto-help` meta skills fresh on every run, so skills added to either library are visible, and finds the right skills for the job.
 2. **Ask one round of questions.** Every question comes with a recommended answer. Questions your repo or documents already answer are skipped. The round covers outcome and scope, starting point, size and time, risk and quality bar, and human-only setup such as accounts and secrets.
 3. **Propose the plan.** You get a compact proposal with the tier, modifiers, work map, control plan, selected skills, and output paths. An update also lists what stays, what changes, and what becomes historical. You approve or amend it before any file is written. If you ask it to proceed directly, it records assumptions instead.
 4. **Write the runbook.** The skill writes copy-paste prompts, real paths, real project commands, controls, gates, and evidence rules into the agreed file, in your language. With your approval it can also add a pointer to `AGENTS.md` or `CLAUDE.md` and a starter `.scratch/SPRINT.md`. It leaves every other file untouched and does not commit.
@@ -75,7 +75,7 @@ Install and set up both skill libraries before the first run. Workflow Designer 
 
 Workflow Designer checks the installed skill set during step 1 and only names skills and commands your runtime exposes. If a router is missing, it tells you what to install and works from the map that is present. In OpenCode, pstack registers its skills with a `pstack-` prefix, such as `pstack-poteto-mode`, so the skill resolves each name against your runtime.
 
-Quality-bar skills such as `constraint-driven-development`, `observability-and-instrumentation`, `security-and-hardening`, `accessibility-engineering`, and `performance-optimization` are optional. The skill includes them only when they are installed and the scope needs them.
+Optional guides from outside both libraries, such as `constraint-driven-development`, `ci-cd-and-automation`, `frontend-ui-engineering`, `shipping-and-launch`, `observability-and-instrumentation`, `security-and-hardening`, `accessibility-engineering`, and `performance-optimization`, are used only when they are installed and the scope needs them. Otherwise the requirement is covered by controls and tasks.
 
 ## Install
 
@@ -188,7 +188,7 @@ After handoff, open a fresh chat and paste the first prompt from the handoff. Th
 | `SKILL.md` | Main instructions: the two modes and the five steps |
 | `references/tiers.md` | Tier and modifier rules with worked examples |
 | `references/control-plane.md` | Control hierarchy, risk rows, and the foundation phase minimum |
-| `references/skill-routing.md` | Which skill serves which need, and the combination rules |
+| `references/skill-routing.md` | Optional guides outside the two libraries, and the combination rules for assembling the runbook |
 | `references/prompt-recipes.md` | Prompt shapes for planning, build, verification, review, and close |
 | `references/workflow-template.md` | Required runbook sections, content rules, and the Update variant |
 | `references/validation.md` | Checklist the skill runs before handoff |

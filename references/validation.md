@@ -16,7 +16,7 @@ Run every check against the written runbook before handoff. Fix failures; do not
 
 ## Skills and sources
 
-- [ ] Both router skills were consulted (ask-matt and poteto-help); missing router is reported.
+- [ ] Both meta skills were read fresh this run (ask-matt and poteto-help) and library routes follow them, including any skill newly added or renamed by the libraries; a missing meta skill is reported.
 - [ ] Every skill/command named exists in this runtime; invocation syntax matches the maps/runtime; missing prerequisites are listed as setup actions.
 - [ ] Each skill used has its own SKILL.md read before its prompts/rules were written; prompts match its real inputs.
 - [ ] Selected skills are the minimal set; maps are not copied wholesale into the runbook.

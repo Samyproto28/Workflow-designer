@@ -33,12 +33,12 @@ Inspect the workspace and inputs first; ask only what files and commands cannot 
 
 If a workflow file already exists, read it end to end and record: version and changelog, completed slices/gates, evidence it cites, open blockers, the controls it names, and drift against the repo (`git log`, `.scratch/SPRINT.md`, artifacts, verification evidence).
 
-Then consult the two router skills:
+These two meta skills own the routing for their libraries. Read both fresh on every run: they ship with the libraries, so new, renamed or removed skills enter the runbook through them, not through a local snapshot.
 
 - Read **ask-matt** (`ask-matt/SKILL.md`): main flow, on-ramps, phase boundaries, standalone skills.
 - Read **poteto-help** (`poteto-help/SKILL.md`): skill-selection map, playbooks, principles; read its `references/prompting.md` when wording prompts.
 - Treat both maps as orientation only: read the `SKILL.md` of every skill you put in the runbook so its prompts and rules match the real process.
-- If either router is missing, tell the user what to install or enable; use whatever map is present plus `references/skill-routing.md`, and name no command that is not installed.
+- If either meta skill is missing, tell the user what to install or enable; route with whichever map is present plus the optional guides in `references/skill-routing.md`, and name no command that is not installed.
 
 Complete when you know the workspace's real state (including that no repo exists yet), the source-of-truth docs, the existing control baseline, and the installed skill set.
 
@@ -59,7 +59,7 @@ Complete when every answer that changes tier, driver, controls, gate, or file la
 ## 3. Propose tier, slices, skills, and controls
 
 - Read `references/tiers.md`. Pick the tier (**Quick**, **Feature**, **Program**, **Product**) and modifiers; state the reason in 1–3 sentences. Add modifiers from the input: **Greenfield** when there is no repo yet; **Existing specs** when an attached or named PRD/spec exists; **Foggy** when there is only an idea and no document.
-- Read `references/control-plane.md` and size the **control plan** to tier and risk: baseline controls the project has or needs, risk-specific controls, and the few rules left to agent judgment. If baseline controls are missing (or no repo exists yet), propose a **foundation/guardrails phase** before feature slices; its minimum is in `control-plane.md`. Read `references/skill-routing.md` and select the minimal skill set from ask-matt, poteto-help, and the optional guides it routes when they are installed; verify every skill and command against the installed runtime.
+- Read `references/control-plane.md` and size the **control plan** to tier and risk: baseline controls the project has or needs, risk-specific controls, and the few rules left to agent judgment. If baseline controls are missing (or no repo exists yet), propose a **foundation/guardrails phase** before feature slices; its minimum is in `control-plane.md`. Route the library skills from ask-matt and poteto-help; read `references/skill-routing.md` only for the optional guides outside those libraries and the designer's combination rules. Select the minimal skill set and verify every skill and command against the installed runtime.
 - Sketch the work map: phases/slices with slug, outcome, dependencies, risk, driver, gate, and controls; they are proposed units for `/to-spec` to refine, not invented scope. With no repo yet, start with Step 0 bootstrap (project folder, `git init`, `.gitignore`, tracker/setup) and the stack choice if undecided, before any command-bearing control. With only an idea, make discovery (`/wayfinder` or `/grill-me`) the first work item and mark slices provisional.
 - Present one compact proposal: tier + why; scope sources and out-of-scope; work map; control plan (baseline + risk-specific controls + agent-judgment rules + foundation phase if needed); skill add-ons (verification, interrogation, formal, flags, wizard, constraints, evals); output path(s). Ask for approval. If the user already said to proceed directly, proceed and record assumptions instead.
 - In **Update** mode, the proposal also states what stays, what changes, what becomes historical, the new version/changelog, and which controls are added or strengthened; re-check the tier because expanded scope can move a workflow up a tier. If baseline controls are missing, propose a foundation/guardrails phase before the affected slices. Never mark unverified gates done.
