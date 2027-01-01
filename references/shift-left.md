@@ -282,7 +282,7 @@ When the risk calls for it (`control-plane.md` risk rows):
 
 ## Foundation rail: Loop, Trust, triggered blocks, sizing
 
-The **foundation** is this rail work — Loop and Trust, built in two stages with an exit gate each, plus the foundation close where required — then trigger-driven blocks. Build no block whose trigger does not hold. No R10, spec or tickets are mandatory for rail work unless the rail change crosses a product boundary; R15 and R38 are direct build prompts, and threat modelling stays in R11 and feeds R38.
+The **foundation** is this rail work — Loop and Trust, built in two stages with an exit gate each, plus the foundation close where required — then trigger-driven blocks. Build no block whose trigger does not hold. No R10, spec or tickets are mandatory for rail work unless the rail change crosses a product boundary; R15 and R38 are direct build prompts, and threat modelling stays in R11 and feeds R38. Slices follow the §8 slice rules and §10 Slice contract in `workflow-template.md`: prefactors first, a wide refactor sequenced as expand–contract, and the first slice that creates a runnable user-visible flow is the walking skeleton — the thinnest end-to-end flow that boots and hosts R21's verify skill and harness.
 
 | Stage | When | Contains | Exit evidence |
 |---|---|---|---|
